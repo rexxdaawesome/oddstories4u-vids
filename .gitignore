@@ -1,3 +1,6 @@
 # private style-study frames from claude-animated-shorts: fetch with .claude/skills/<skill>/fetch-references.sh
 .claude/skills/*/references/frames/
 .claude/skills/*/references/sheets/
+
+# draft voice renders (rebuild from voice/parts)
+videos/*/voice/voice_tight*.wav
