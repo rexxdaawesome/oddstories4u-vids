@@ -1,0 +1,3 @@
+# private style-study frames from claude-animated-shorts: fetch with .claude/skills/<skill>/fetch-references.sh
+.claude/skills/*/references/frames/
+.claude/skills/*/references/sheets/
