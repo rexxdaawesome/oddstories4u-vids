@@ -161,7 +161,7 @@ export const camAt = (f) => {
   if (S.id === 'hall') { // start on the ringing bell, then lead Jayden down the hall (camera ahead of him, looking back)
     const w = walkJ(f), t = M.smooth(ramp(f, 1540, 1572));
     const follow = { pos: [HX + 0.35, 1.45, w.z - 3.3], look: [HX - 0.1, 1.05, w.z] };
-    c.pos = lerp3([HX + 0.7, 1.7, -5.4], follow.pos, t); c.look = lerp3([HX - 1.9, 2.6, -2.0], follow.look, t); c.fov = lerp(40, 44, t); c.roll = 0; }
+    const cr = Math.max(0, f - 1501); c.pos = lerp3([HX + 0.7 - cr * 0.006, 1.7 - cr * 0.004, -5.4 + cr * 0.012], follow.pos, t); c.look = lerp3([HX - 1.9, 2.6 - cr * 0.002, -2.0], follow.look, t); c.fov = lerp(40, 44, t); c.roll = 0; }
   c.shadowAt = c.look;
   return c;
 };
