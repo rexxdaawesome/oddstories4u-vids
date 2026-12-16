@@ -1,0 +1,9 @@
+work/**/frames/
+work/**/stills/
+work/**/node_modules
+work/**/logs/
+work/**/out/
+work/**/*.wav
+work/**/*.f32
+work/**/cache/
+work/01-main-office/

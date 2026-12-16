@@ -1,0 +1,17 @@
+<!doctype html><html><body style="margin:0;background:#d9e6f0"><canvas id="c" width="2400" height="1100"></canvas>
+<script type="module">
+import * as T from './toon.js';
+const c = document.getElementById('c'), g = c.getContext('2d');
+g.fillStyle = '#cfe0ee'; g.fillRect(0, 0, 2400, 1100);
+const cell = (i, fn) => { g.save(); g.translate(i * 400, 60); g.scale(0.66, 1.0); g.scale(1, 1); const p = new T.Pen(g); fn(p); g.restore(); };
+const L = [
+  (p) => { T.rickFront(p, { expr: 'neutral' }); },
+  (p) => { T.rickFront(p, { expr: 'shock', L: 'up', R: 'radio' }); T.propAt(p, 'radio', 1, 1.2); },
+  (p) => { T.rickFront(p, { expr: 'stern', R: 'hold' }); T.propAt(p, 'clipboard', 1); },
+  (p) => { T.person(p, 'jayden', { expr: 'grin', R: 'reach', seed: 11 }); },
+  (p) => { T.person(p, 'marcus', { expr: 'nervous', L: 'up', seed: 12, R: 'point' }); },
+  (p) => { T.person(p, 'sec', { expr: 'shock', R: 'cheek', seed: 13 }); T.propAt(p, 'mug', 0); },
+];
+L.forEach((fn, i) => cell(i, fn));
+window.ready = true;
+</script></body></html>
